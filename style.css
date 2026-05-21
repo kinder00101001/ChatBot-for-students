@@ -1,0 +1,217 @@
+/* =========================================
+   БАЗОВЫЕ НАСТРОЙКИ И ПЕРЕМЕННЫЕ
+   ========================================= */
+:root {
+    --academic-blue: #1A365D; /* Классический глубокий синий цвет (академический) */
+    --accent-blue: #2B6CB0;   /* Светлый синий для кнопок и сообщений пользователя */
+    --bg-light: #F7FAFC;      /* Очень светлый фон для чата */
+    --text-dark: #2D3748;     /* Строгий темно-серый для текста (читается лучше черного) */
+    --bot-msg-bg: #EDF2F7;    /* Фон сообщений бота */
+    --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Фоновый цвет страницы (для демонстрации) */
+    background-color: #E2E8F0; 
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-dark);
+}
+
+/* =========================================
+   ГЛАВНЫЙ КОНТЕЙНЕР (ВИДЖЕТ)
+   ========================================= */
+.chat-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 380px;
+    height: 600px;
+    max-height: calc(100vh - 60px);
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Плавное появление виджета при загрузке */
+    animation: slideUp 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   ШАПКА ЧАТА
+   ========================================= */
+.chat-header {
+    background-color: var(--academic-blue);
+    color: #ffffff;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--accent-blue);
+}
+
+.bot-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bot-avatar {
+    font-size: 24px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.bot-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.bot-name {
+    /* Классический шрифт с засечками для заголовка */
+    font-family: 'Georgia', 'Times New Roman', serif; 
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.bot-status {
+    font-size: 12px;
+    color: #A0AEC0;
+    margin-top: 2px;
+}
+
+.close-chat-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.close-chat-btn:hover {
+    transform: scale(1.2);
+}
+
+/* =========================================
+   ОБЛАСТЬ СООБЩЕНИЙ
+   ========================================= */
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    background-color: var(--bg-light);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    max-width: 80%;
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message-content {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.message-time {
+    font-size: 11px;
+    color: #A0AEC0;
+    margin-top: 4px;
+    align-self: flex-end;
+}
+
+/* Стили для сообщения БОТА */
+.bot-message {
+    align-self: flex-start;
+}
+
+.bot-message .message-content {
+    background-color: var(--bot-msg-bg);
+    color: var(--text-dark);
+    border-bottom-left-radius: 2px; /* Острый уголок для эффекта "хвостика" диалога */
+}
+
+/* Стили для сообщения ПОЛЬЗОВАТЕЛЯ */
+.user-message {
+    align-self: flex-end;
+}
+
+.user-message .message-content {
+    background-color: var(--accent-blue);
+    color: #ffffff;
+    border-bottom-right-radius: 2px;
+}
+
+/* =========================================
+   ПАНЕЛЬ ВВОДА (FOOTER)
+   ========================================= */
+.chat-input-area {
+    padding: 15px 20px;
+    background-color: #ffffff;
+    border-top: 1px solid #E2E8F0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.message-input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #CBD5E0;
+    border-radius: 20px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    font-family: inherit;
+}
+
+.message-input:focus {
+    border-color: var(--accent-blue);
+}
+
+.send-btn {
+    background-color: var(--accent-blue);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.send-btn:hover {
+    background-color: var(--academic-blue);
+}
+
+.send-btn:active {
+    transform: scale(0.95);
+}

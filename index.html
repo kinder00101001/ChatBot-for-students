@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат-бот Поддержки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="chat-container">
+        
+        <header class="chat-header">
+            <div class="bot-info">
+                <div class="bot-avatar">🤖</div>
+                <div class="bot-details">
+                    <h1 class="bot-name">Ассистент поддержки</h1>
+                    <span class="bot-status">В сети</span>
+                </div>
+            </div>
+            <button class="close-chat-btn" aria-label="Закрыть чат">✖</button>
+        </header>
+
+        <section class="chat-messages" id="chat-messages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    <p>Здравствуйте! Я виртуальный помощник. Чем могу вам помочь?</p>
+                </div>
+                <span class="message-time">10:00</span>
+            </div>
+            
+            </section>
+
+        <footer class="chat-input-area">
+            <input 
+                type="text" 
+                id="user-input" 
+                class="message-input" 
+                placeholder="Введите ваше сообщение..." 
+                autocomplete="off"
+            >
+            <button id="send-btn" class="send-btn" aria-label="Отправить сообщение">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                </svg>
+            </button>
+        </footer>
+
+    </main>
+	<script src="knowledge.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
